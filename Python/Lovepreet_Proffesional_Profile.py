@@ -73,7 +73,7 @@ nav{{
 /* HERO */
 .hero{{
   display:grid;grid-template-columns:1fr 400px;gap:60px;align-items:center;
-  padding:100px 60px 80px;
+  padding:100px 100px 80px;
   background:radial-gradient(ellipse 70% 60% at 70% 50%,rgba(100,255,218,0.06) 0%,transparent 70%);
 }}
 .hero-tag{{color:var(--teal);font-size:.85rem;letter-spacing:3px;text-transform:uppercase;margin-bottom:16px;display:block;animation:fadeUp .6s .1s both;}}
@@ -93,7 +93,7 @@ nav{{
 .photo-wrap img{{width:100%;border-radius:10px;position:relative;z-index:1;filter:saturate(.95) contrast(1.05);display:block;}}
 
 /* META STRIP */
-.meta-strip{{display:flex;gap:36px;flex-wrap:wrap;padding:28px 60px;border-top:1px solid rgba(100,255,218,0.08);border-bottom:1px solid rgba(100,255,218,0.08);background:rgba(17,34,64,0.4);}}
+.meta-strip{{display:flex;gap:100px;flex-wrap:wrap;padding:28px 100px;border-top:1px solid rgba(100,255,218,0.08);border-bottom:1px solid rgba(100,255,218,0.08);background:rgba(17,34,64,0.4);}}
 .meta-item{{display:flex;align-items:center;gap:10px;color:var(--slate);font-size:.9rem;}}
 .meta-item a{{color:var(--slate);text-decoration:none;transition:color .2s;}}
 .meta-item a:hover{{color:var(--teal);}}
@@ -135,11 +135,66 @@ nav{{
 
 /* CERTS */
 .certs-grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;}}
+a.cert-card{{
+
 .cert-card{{background:var(--card);border:1px solid rgba(100,255,218,0.1);border-radius:10px;padding:28px;display:flex;align-items:center;gap:18px;transition:border-color .25s;}}
+
+  background:var(--card);
+
 .cert-card:hover{{border-color:rgba(100,255,218,0.4);}}
-.cert-icon{{font-size:2rem;flex-shrink:0;}}
-.cert-name{{color:var(--white);font-weight:600;font-size:.95rem;}}
-.cert-issuer{{color:var(--slate);font-size:.82rem;margin-top:4px;}}
+
+  border:1px solid rgba(100,255,218,0.1);
+
+  border-radius:10px;
+
+  padding:28px;
+
+  display:flex;
+
+  align-items:center;
+
+  gap:18px;
+
+  text-decoration:none;
+
+  cursor:pointer;
+
+  position:relative;
+
+  transition:border-color .25s, transform .25s, background .25s;
+
+}}
+
+a.cert-card:hover{{
+
+  border-color:var(--teal);
+
+  transform:translateY(-4px);
+
+  background:rgba(100,255,218,0.07);
+
+}}
+
+a.cert-card::after{{
+
+  content:'↗';
+
+  position:absolute;
+
+  top:12px;right:14px;
+
+  color:var(--teal);
+
+  font-size:.85rem;
+
+  opacity:0;
+
+  transition:opacity .2s;
+
+}}
+
+a.cert-card:hover::after{{opacity:1;}}
+
 
 /* EDUCATION */
 .edu-card{{background:var(--card);border:1px solid rgba(100,255,218,0.1);border-radius:12px;padding:36px;display:flex;align-items:center;gap:28px;flex-wrap:wrap;transition:border-color .25s;}}
@@ -190,7 +245,7 @@ nav{{
   <div>
     <span class="hero-tag">👋 Hello, I'm</span>
     <h1>Lovepreet Singh</h1>
-    <h2>Data Engineer &amp; Cloud Specialist</h2>
+    <h2>Data Engineer &amp; Gen AI Enthusiast</h2>
     <p class="hero-summary">
       Building scalable ETL pipelines and cloud data solutions with 2+ years of hands-on experience
       in Azure, Databricks, and PySpark. Passionate about transforming raw data into automated,
@@ -211,6 +266,7 @@ nav{{
   <div class="meta-item">📍&nbsp; Bengaluru, India</div>
   <div class="meta-item">📧&nbsp; <a href="mailto:19bcs2045@gmail.com">19bcs2045@gmail.com</a></div>
   <div class="meta-item">🔗&nbsp; <a href="https://www.linkedin.com/in/lovepreet-singh-a54316200/" target="_blank">linkedin.com/in/lovepreet-singh</a></div>
+  <div class="meta-item">📞&nbsp; <a href="tel:+919855167811">+91 98551 67811</a></div>
   <div class="meta-item">💼&nbsp; Open to Opportunities</div>
 </div>
 
@@ -288,7 +344,7 @@ nav{{
       <div class="edu-school">Chandigarh University</div>
       <div class="edu-degree">B.E. Computer Science &nbsp;·&nbsp; 2019 – 2023</div>
     </div>
-    <div class="edu-cgpa"><span class="cgpa-num">7.37</span><small>CGPA</small></div>
+    <div class="edu-cgpa"><span class="cgpa-num">7.47</span><small>CGPA</small></div>
   </div>
 </div>
 
@@ -296,10 +352,25 @@ nav{{
 <div class="section-wrap">
   <div class="section-label">05. Certifications</div>
   <div class="certs-grid">
-    <div class="cert-card"><div class="cert-icon">☁️</div><div><div class="cert-name">Azure Fundamentals</div><div class="cert-issuer">Microsoft · AZ-900</div></div></div>
-    <div class="cert-card"><div class="cert-icon">🔷</div><div><div class="cert-name">Data Engineer Associate</div><div class="cert-issuer">Databricks Certified</div></div></div>
+    <a href="https://learn.microsoft.com/api/credentials/share/en-gb/LovepreetSingh-1382/939DDBDB22519668?sharingId=DD476CBBE2889690" target="_blank" rel="noopener noreferrer" class="cert-card">
+      <div class="cert-icon">☁️</div>
+      <div>
+        <div class="cert-name">Azure Fundamentals</div>
+        <div class="cert-issuer">Microsoft · AZ-900</div>
+      </div>
+    </a>
+    <a href="https://credentials.databricks.com/6c503b48-90ec-473c-b5cf-433ea7fa37e0#acc.7LYZ5veX" target="_blank" rel="noopener noreferrer" class="cert-card">
+      <div class="cert-icon">🔷</div>
+      <div>
+        <div class="cert-name">Data Engineer Associate</div>
+        <div class="cert-issuer">Databricks Certified</div>
+      </div>
+    </a>
   </div>
+  
 </div>
+
+
 
 <!-- FOOTER -->
 <div class="footer-wrap">
